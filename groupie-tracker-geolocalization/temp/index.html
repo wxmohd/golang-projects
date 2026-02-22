@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href="art.css">
+    <title>GROUPIE-TRACKER</title>
+</head>
+<body>
+  
+<div class="heading">
+  <h1>Groupie-Tracker</h1>
+</div>
+
+<form action="/search" method="GET" class="search-form">
+  <input type="text" name="search" class="search-input" autocomplete="off" placeholder="Search for artists, members, locations..." list="data"> 
+  <input type="submit" value="Search" class="search-submit"> 
+  <div class="search-feedback" aria-live="polite"></div>
+  <div class="loading-spinner" aria-live="polite" hidden></div>
+  <!-- <div class="backToSearch"> -->
+    <a href="/" class="button-link" id="backToSearch" style="display: none;">Back to Search</a>
+  <!-- </div> -->
+  <datalist id="data">
+    {{range .}}
+    <option value="{{.Name}}">{{.Name}} - artist/band</option>
+    {{range .Members}}
+    <option value="{{.}}">{{.}} - member</option>
+    {{end}}
+    {{range .Locations}}
+    <option value="{{.}}">{{.}} - location</option>
+    {{end}}
+    <option value="{{.FirstAlbum}}">{{.FirstAlbum}} - firstalbumdate</option>
+    <option value="{{.CreationDate}}">{{.CreationDate}} - creationdate</option>
+    {{end}}
+  </datalist>
+</form>
+
+<div class="container">
+  {{range .}}
+  <a href="/response?name={{.Name}}" class="artist-link">
+    <div class="artist-container">
+      <img src="{{.Image}}" alt="{{.Name}}" class="artist-image">
+      <div class="artist-details">
+        <p>{{.Name}}</p>
+      </div>
+    </div>
+  </a>
+  {{end}}
+</div>
+
+
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-copy">
+      <p>&copy; 2024 Reboot01. All rights reserved.</p>
+    </div>
+    <div class="footer-links">
+      <ul>
+        <li><a href="https://reboot01.com/about-us/">About Us</a></li>
+        <li><a href="https://reboot01.com/curriculum/">Curriculum</a></li>
+        <li><a href="https://reboot01.com/contact/">Contact</a></li>
+        <li><a href="https://reboot01.com/faqs/">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const backToSearchButton = document.getElementById('backToSearch');
+  const searchInput = document.querySelector('.search-input');
+
+  function handleURLChange() {
+    const searchQuery = new URLSearchParams(window.location.search).get('search');
+    if (searchQuery) {
+      backToSearchButton.style.display = 'inline-block';
+    } else {
+      backToSearchButton.style.display = 'none';
+      searchInput.value = ''; // Clear the search input field
+    }
+  }
+
+  function clearSearchInput() {
+    searchInput.value = '';
+    window.history.replaceState({}, '', '/');
+    handleURLChange();
+  }
+
+  backToSearchButton.addEventListener('click', clearSearchInput);
+
+  window.addEventListener('load', handleURLChange);
+  window.addEventListener('popstate', clearSearchInput); // Add event listener for popstate
+</script>
+</body>
+</html>

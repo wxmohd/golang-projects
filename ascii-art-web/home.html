@@ -1,0 +1,32 @@
+<head>
+    <title>Ascii-Art-Web</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <center>
+        <form method="POST" action="/ascii-art">
+
+        <h2>Type Here: <textarea name="in" id="in" maxlength="500"></textarea></h2>
+        <select name="banner" id="bann">
+        <option value="standard">standard</option>
+        <option value="thinkertoy">thinkertoy</option>
+        <option value="shadow">shadow</option>
+        <option value="salman-special">salman-special</option>
+        <option value="carrot">carrot</option>
+
+        </select>
+
+
+        <button class="custom-button" type="submit">Submit</button>
+
+        
+        <fieldset id="out">
+            <legend><h2>Ascii-Art-Web</h2></legend>
+                <pre>
+                    {{.Output}}
+                </pre>
+        </fieldset>
+    </form>
+        <br>
+    </center>
+</body>

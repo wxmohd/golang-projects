@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            text-align: center;
+            background-color: #889f97;
+            color: #e6d7ba;
+        }
+
+        a {
+            color: #e6d7ba;
+        }
+
+        a:hover {
+            color: #42534d;
+        }
+
+        img {
+            height: 10%;
+            width: 10%;
+        }
+
+        #container {
+            margin-top: 10%;
+        }
+
+    </style>
+    <title>Error Page</title>
+</head>
+<body>
+    <div id="container">
+        <h2>{{.ErrStr}}</h2>
+        <h2>Please go back to the main page</h2>
+        <a href="/">Main Page</a>
+    </div>
+</body>
+</html>
