@@ -1,0 +1,10 @@
+# SQLite database
+*.db
+
+# Log files
+*.log
+log.txt
+
+# Dependencies
+node_modules/
+log.txt

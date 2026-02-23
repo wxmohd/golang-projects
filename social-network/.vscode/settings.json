@@ -1,0 +1,13 @@
+{
+    "gopls": {
+        "buildFlags": ["-tags=all,!cgo"],
+        "experimentalWorkspaceModule": true,
+        "ui.semanticTokens": true,
+        "formatting.gofumpt": true,
+        "analyses": {
+            "unusedparams": true,
+            "shadow": true
+        }
+    },
+    "go.useLanguageServer": true
+}

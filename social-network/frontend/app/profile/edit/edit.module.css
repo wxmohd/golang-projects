@@ -1,0 +1,671 @@
+.headerNav {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dbdbdb;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.headerContainer {
+  max-width: 975px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.homeButton {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+.homeButton:hover {
+  opacity: 0.7;
+}
+
+.logoutButton {
+  background: #0095f6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.logoutButton:hover {
+  background-color: #0081d6;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  width: calc(100% - 16px);
+  margin-left: 16px; /* Match the width of the navigation sidebar */
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 60px; /* Space for bottom navigation on mobile */
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  height: 60px;
+  width: 100%;
+  border-bottom: 1px solid #333333;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.cancelButton {
+  padding: 8px 12px;
+  background: transparent;
+  color: #3b82f6;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  margin-right: auto;
+}
+
+.doneButton {
+  padding: 8px 12px;
+  background: transparent;
+  color: #3b82f6;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  margin-left: auto;
+}
+
+.cancelButton:hover, .doneButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.cancelButton:disabled, .doneButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.avatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 0 calc((100vw - 935px) / 2);
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 0;
+}
+
+.changePhotoButton {
+  background: none;
+  border: none;
+  color: #0095f6;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 14px;
+}
+
+.changePhotoButton:hover {
+  color: #00376b;
+}
+
+.photoOptions {
+  position: relative;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  margin-top: 8px;
+  min-width: 240px;
+  z-index: 1000;
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  color: #262626;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.dropdownItem:last-child {
+  border-bottom: none;
+}
+
+.dropdownItem:hover {
+  background: #fafafa;
+}
+
+.removeOption {
+  color: #ed4956;
+  font-weight: 600;
+}
+
+.removeContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.removeOption:hover {
+  background: #fef0f1;
+}
+
+.trashIcon {
+  font-size: 14px;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.formSection {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.formGroup {
+  display: flex;
+  margin-bottom: 16px;
+  padding: 8px 0;
+}
+
+.formGroup label {
+  width: 120px;
+  text-align: right;
+  padding-right: 32px;
+  font-size: 16px;
+  color: #262626;
+}
+
+.input, .textarea {
+  flex: 1;
+  max-width: 355px;
+  padding: 8px;
+  border: 1px solid #dbdbdb;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.input:focus, .textarea:focus {
+  outline: none;
+  border-color: #8e8e8e;
+}
+
+.readonly {
+  background-color: #fafafa;
+  color: #8e8e8e;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 40px;
+  font-size: 16px;
+}
+
+.error {
+  color: #ed4956;
+}
+
+.profilePictureContainer {
+  position: relative;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profileHeader {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid #dbdbdb;
+  margin-bottom: 2rem;
+}
+
+.avatarButtons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.uploadButton {
+  background: #0095f6;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.uploadButton:hover {
+  background-color: #0081d6;
+}
+
+.fileInput {
+  display: none;
+}
+
+.removeButton {
+  background: none;
+  border: none;
+  color: #ed4956;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.removeButton:hover {
+  color: #c71f2d;
+}
+
+.changeProfilePicture {
+  color: #0095f6;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.removeProfilePicture {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ed4956;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0;
+}
+
+.trashIcon {
+  font-size: 0.875rem;
+}
+
+.profileSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.profilePictureControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fullName {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.profileBio {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 1px solid #dbdbdb;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  min-width: 240px;
+  margin-top: 0.5rem;
+}
+
+.dropdownItem {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  transition: background-color 0.2s;
+}
+
+.dropdownItem:hover {
+  background-color: #f8f8f8;
+}
+
+.removeOption {
+  color: #ff3b30;
+}
+
+.dropdownItem input[type="file"] {
+  display: none;
+}
+
+.visibilitySection {
+  border-top: 1px solid #dbdbdb;
+  padding-top: 16px;
+}
+
+.visibilityIcon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.visibilityLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+.visibilityToggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 8px;
+  perspective: 1000px;
+}
+
+.visibilityButton {
+  background: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  overflow: hidden;
+}
+
+.visibilityButton::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(33, 150, 243, 0.1) 0%, transparent 70%);
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  border-radius: 50%;
+}
+
+.visibilityButton:hover::before {
+  transform: scale(2);
+}
+
+.visibilityButton:hover {
+  border-color: rgba(33, 150, 243, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+}
+
+.visibilityIcon {
+  width: 28px;
+  height: 28px;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  color: #666;
+  transform-origin: center;
+}
+
+.private .visibilityIcon {
+  color: #2196F3;
+  transform: rotateY(180deg) scale(1.1);
+  filter: drop-shadow(0 2px 4px rgba(33, 150, 243, 0.3));
+}
+
+.public .visibilityIcon {
+  color: #666;
+  transform: rotateY(0) scale(1);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.private .visibilityButton {
+  animation: pulse 2s infinite;
+  background: rgba(33, 150, 243, 0.05);
+  box-shadow: 0 0 20px rgba(33, 150, 243, 0.1);
+}
+
+.visibilityButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.visibilityButton:disabled:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.visibilityButton:disabled .visibilityIcon {
+  animation: updating 1s infinite;
+}
+
+@keyframes updating {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.visibilityButton:active {
+  transform: scale(0.95) translateY(0);
+}
+
+@keyframes ripple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(33, 150, 243, 0);
+  }
+}
+
+.visibilityButton:focus {
+  outline: none;
+  animation: ripple 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.switch,
+.slider,
+.slider:before,
+input:checked + .slider,
+input:checked + .slider:before {
+  display: none;
+}
+
+.toggleContainer,
+.toggleWrapper,
+.toggleOption,
+.toggleInput,
+.toggleLabel {
+  display: none;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.avatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.changePhotoButton {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.changePhotoButton:hover {
+  opacity: 0.8;
+}
+
+.formSection {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: color 0.3s ease;
+}
+
+.input, .textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.input:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.visibilityToggle {
+  display: flex;
+  align-items: center;
+}
+
+.visibilityButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.visibilityIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-primary);
+  transition: color 0.3s ease;
+}
+
+.private {
+  background-color: #ef4444;
+}
+
+.public {
+  background-color: #10b981;
+}
+
+/* Add responsive styles */
+@media (max-width: 768px) {
+  .main {
+    padding: 1rem;
+  }
+  
+  .formSection {
+    max-width: 100%;
+  }
+}
